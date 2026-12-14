@@ -4,160 +4,380 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>ShadowSMP | Minecraft Server</title>
+<title>ShadowSMP | Official Website</title>
 
 <style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
+
 * {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
 }
 
+html {
+    scroll-behavior: smooth;
+}
+
 body {
-    font-family: Arial, sans-serif;
-    background: #08080d;
+    font-family: 'Inter', sans-serif;
+    background: #07070b;
     color: white;
+    overflow-x: hidden;
+}
+
+body::before {
+    content: "";
+    position: fixed;
+    width: 600px;
+    height: 600px;
+    background: #7615d8;
+    filter: blur(180px);
+    opacity: .13;
+    top: -250px;
+    left: 30%;
+    pointer-events: none;
+    z-index: -1;
 }
 
 header {
-    height: 75px;
+    position: fixed;
+    top: 0;
+    width: 100%;
+    height: 85px;
+    padding: 0 9%;
     display: flex;
-    justify-content: space-between;
     align-items: center;
-    padding: 0 8%;
-    background: #101018;
-    border-bottom: 1px solid #252035;
+    justify-content: space-between;
+    background: rgba(7,7,11,.75);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid rgba(255,255,255,.07);
+    z-index: 100;
 }
 
 .logo {
-    font-size: 25px;
-    font-weight: bold;
+    font-size: 23px;
+    font-weight: 900;
+    letter-spacing: 2px;
+}
+
+.logo span {
     color: #a855f7;
+}
+
+nav {
+    display: flex;
+    gap: 35px;
 }
 
 nav a {
-    color: #ccc;
     text-decoration: none;
-    margin-left: 25px;
+    color: #999;
+    font-size: 13px;
+    font-weight: 600;
+    transition: .3s;
 }
 
 nav a:hover {
-    color: #a855f7;
+    color: #c084fc;
+}
+
+.discord-nav {
+    background: #8b35df;
+    color: white;
+    padding: 12px 20px;
+    border-radius: 9px;
 }
 
 .hero {
-    min-height: 480px;
+    min-height: 100vh;
     display: flex;
-    flex-direction: column;
-    justify-content: center;
     align-items: center;
+    justify-content: center;
+    flex-direction: column;
     text-align: center;
-    background: radial-gradient(circle, #291044 0%, #08080d 70%);
-    padding: 40px 20px;
+    padding: 120px 20px 70px;
+    position: relative;
+    background:
+    radial-gradient(ellipse at center, rgba(125,40,210,.17), transparent 60%);
+}
+
+.badge {
+    border: 1px solid rgba(168,85,247,.4);
+    background: rgba(168,85,247,.09);
+    color: #d8b4fe;
+    padding: 9px 18px;
+    border-radius: 30px;
+    font-size: 11px;
+    letter-spacing: 2px;
+    margin-bottom: 30px;
 }
 
 .hero h1 {
-    font-size: 65px;
-    margin-bottom: 15px;
+    font-size: clamp(55px, 10vw, 110px);
+    font-weight: 900;
+    letter-spacing: -5px;
+    line-height: 1;
 }
 
 .hero h1 span {
     color: #a855f7;
+    text-shadow: 0 0 50px rgba(168,85,247,.45);
 }
 
 .hero p {
-    color: #aaa;
-    font-size: 18px;
+    color: #888;
+    font-size: 16px;
+    margin-top: 25px;
+    letter-spacing: 1px;
 }
 
 .buttons {
-    margin-top: 30px;
+    display: flex;
+    gap: 15px;
+    margin-top: 40px;
 }
 
 .btn {
-    display: inline-block;
-    padding: 14px 28px;
-    margin: 8px;
+    padding: 16px 30px;
+    border-radius: 10px;
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 13px;
+    transition: .3s;
+}
+
+.primary {
     background: #9333ea;
     color: white;
-    text-decoration: none;
-    border-radius: 8px;
-    font-weight: bold;
-    transition: 0.3s;
+    box-shadow: 0 0 30px rgba(147,51,234,.25);
+}
+
+.secondary {
+    border: 1px solid #34303d;
+    color: white;
+    background: rgba(255,255,255,.03);
 }
 
 .btn:hover {
-    background: #7e22ce;
-    transform: translateY(-3px);
+    transform: translateY(-4px);
+    filter: brightness(1.2);
+}
+
+.scroll {
+    position: absolute;
+    bottom: 30px;
+    color: #666;
+    font-size: 10px;
+    letter-spacing: 3px;
 }
 
 section {
-    padding: 65px 10%;
+    padding: 110px 9%;
+}
+
+.section-label {
+    color: #a855f7;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 4px;
     text-align: center;
+    margin-bottom: 15px;
 }
 
-h2 {
-    font-size: 32px;
-    margin-bottom: 30px;
-    color: #c084fc;
+.section-title {
+    text-align: center;
+    font-size: 42px;
+    font-weight: 900;
+    margin-bottom: 15px;
 }
 
-.card {
-    background: #12121c;
-    border: 1px solid #302044;
+.section-description {
+    text-align: center;
+    color: #777;
+    font-size: 14px;
+    margin-bottom: 55px;
+}
+
+.join-card {
+    max-width: 750px;
+    margin: auto;
+    background: linear-gradient(135deg, #15121e, #0d0c12);
+    border: 1px solid #332343;
+    border-radius: 20px;
+    padding: 40px;
+    box-shadow: 0 20px 80px rgba(0,0,0,.4);
+}
+
+.ip-label {
+    color: #777;
+    font-size: 11px;
+    letter-spacing: 3px;
+    margin-bottom: 15px;
+}
+
+.ip-box {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    background: #08070d;
+    border: 1px solid #332343;
     border-radius: 12px;
-    padding: 25px;
-    max-width: 650px;
-    margin: 20px auto;
+    padding: 20px;
+    margin-bottom: 25px;
 }
 
 .ip {
-    font-size: 21px;
+    font-size: clamp(15px, 3vw, 21px);
+    font-weight: 800;
     color: #c084fc;
-    margin: 15px;
     word-break: break-word;
 }
 
 .copy {
     border: none;
+    background: #9333ea;
+    color: white;
+    padding: 12px 17px;
+    border-radius: 8px;
     cursor: pointer;
+    font-weight: 800;
 }
 
-.note {
-    color: #fbbf24;
-    margin-top: 15px;
-    font-size: 14px;
+.discord-box {
+    padding: 17px;
+    border: 1px solid #282331;
+    border-radius: 10px;
+    color: #aaa;
+    text-align: center;
 }
 
-.media {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
-    gap: 20px;
-}
-
-.media-card {
-    background: #12121c;
-    border: 1px solid #302044;
-    border-radius: 12px;
-    padding: 25px;
-}
-
-.media-card h3 {
-    margin-bottom: 15px;
+.discord-box a {
     color: #c084fc;
+    text-decoration: none;
+    font-weight: 700;
 }
 
-.media-card p {
-    color: #bbb;
+.warning {
+    margin-top: 25px;
+    padding: 18px;
+    background: rgba(234,179,8,.06);
+    border: 1px solid rgba(234,179,8,.2);
+    border-radius: 10px;
+    color: #d4b66b;
+    font-size: 12px;
     line-height: 1.8;
 }
 
+.media-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit,minmax(240px,1fr));
+    gap: 22px;
+}
+
+.media-card {
+    position: relative;
+    background: linear-gradient(145deg,#17131f,#0c0b10);
+    border: 1px solid #30243d;
+    padding: 32px;
+    border-radius: 18px;
+    transition: .35s;
+    overflow: hidden;
+}
+
+.media-card:hover {
+    transform: translateY(-8px);
+    border-color: #9b4de2;
+    box-shadow: 0 15px 40px rgba(147,51,234,.12);
+}
+
+.media-icon {
+    width: 52px;
+    height: 52px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(168,85,247,.13);
+    border-radius: 13px;
+    margin-bottom: 25px;
+}
+
+.media-icon img {
+    width: 30px;
+    height: 30px;
+    object-fit: contain;
+}
+
+.media-card h3 {
+    font-size: 19px;
+    margin-bottom: 20px;
+}
+
+.media-card ul {
+    list-style: none;
+}
+
+.media-card li {
+    color: #999;
+    font-size: 13px;
+    line-height: 2.4;
+}
+
+.media-card li::before {
+    content: "✦";
+    color: #a855f7;
+    margin-right: 10px;
+}
+
 footer {
-    background: #101018;
-    padding: 25px;
-    text-align: center;
-    color: #777;
-    border-top: 1px solid #252035;
+    padding: 35px 9%;
+    border-top: 1px solid #211b29;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: #666;
+    font-size: 12px;
+}
+
+footer span {
+    color: #a855f7;
+}
+
+@media(max-width:700px) {
+    header {
+        padding: 0 5%;
+    }
+
+    nav {
+        gap: 12px;
+    }
+
+    nav a {
+        font-size: 10px;
+    }
+
+    .discord-nav {
+        padding: 9px;
+    }
+
+    .hero h1 {
+        letter-spacing: -3px;
+    }
+
+    section {
+        padding: 80px 6%;
+    }
+
+    .join-card {
+        padding: 22px;
+    }
+
+    footer {
+        flex-direction: column;
+        gap: 12px;
+        text-align: center;
+    }
 }
 </style>
 </head>
@@ -165,87 +385,107 @@ footer {
 <body>
 
 <header>
-    <div class="logo">SHADOWSMP</div>
+    <div class="logo">SHADOW<span>SMP</span></div>
+
     <nav>
-        <a href="#home">Home</a>
-        <a href="#join">How to Join</a>
-        <a href="#media">Media</a>
-        <a href="https://discord.gg/2fqVC3mH4w">Discord</a>
+        <a href="#home">HOME</a>
+        <a href="#join">HOW TO JOIN</a>
+        <a href="#media">MEDIA</a>
+        <a class="discord-nav" href="https://discord.gg/2fqVC3mH4w">DISCORD ↗</a>
     </nav>
 </header>
 
 <div class="hero" id="home">
+    <div class="badge">✦ MINECRAFT SURVIVAL SERVER</div>
+
     <h1>SHADOW<span>SMP</span></h1>
-    <p>Enter the darkness. Create your legacy.</p>
+
+    <p>ENTER THE DARKNESS. CREATE YOUR LEGACY.</p>
 
     <div class="buttons">
-        <a href="#join" class="btn">PLAY NOW</a>
-        <a href="https://discord.gg/2fqVC3mH4w" class="btn">DISCORD</a>
+        <a href="#join" class="btn primary">START PLAYING ↗</a>
+        <a href="https://discord.gg/2fqVC3mH4w" class="btn secondary">JOIN DISCORD</a>
     </div>
+
+    <div class="scroll">SCROLL TO EXPLORE ↓</div>
 </div>
 
 <section id="join">
-    <h2>HOW TO JOIN</h2>
+    <div class="section-label">GET STARTED</div>
+    <h2 class="section-title">HOW TO JOIN</h2>
+    <p class="section-description">Join ShadowSMP in just a few steps.</p>
 
-    <div class="card">
-        <h3>Server IP</h3>
-        <div class="ip" id="serverIP">shadowsmp-net.mcsh.gg</div>
-        <button class="btn copy" onclick="copyIP()">COPY IP</button>
+    <div class="join-card">
+        <div class="ip-label">SERVER ADDRESS</div>
 
-        <p style="margin-top:20px;">Discord: <a href="https://discord.gg/2fqVC3mH4w" style="color:#c084fc;">Join our Discord</a></p>
+        <div class="ip-box">
+            <div class="ip">shadowsmp-net.mcsh.gg</div>
+            <button class="copy" onclick="copyIP()">COPY IP</button>
+        </div>
 
-        <p class="note">
-            Wait until the server starts. This can take 30 seconds to 2 minutes.
-            <br><br>
+        <div class="discord-box">
+            Need help? Join our
+            <a href="https://discord.gg/2fqVC3mH4w">Discord server ↗</a>
+        </div>
+
+        <div class="warning">
+            ⚠ WAIT UNTIL THE SERVER STARTS. THIS CAN TAKE 30 SECONDS TO 2 MINUTES.
+            <br>
             This message applies only to Season 1.
-        </p>
+        </div>
     </div>
 </section>
 
 <section id="media">
-    <h2>MEDIA REQUIREMENTS</h2>
-    <p style="color:#999;margin-bottom:30px;">Want to become a ShadowSMP Media creator?</p>
+    <div class="section-label">CREATOR PROGRAM</div>
+    <h2 class="section-title">MEDIA REQUIREMENTS</h2>
+    <p class="section-description">Become a ShadowSMP media creator.</p>
 
-    <div class="media">
+    <div class="media-grid">
 
         <div class="media-card">
-            <h3>📱 TIKTOK</h3>
-            <p>
-                500 views<br>
-                IP must be visible on screen
-            </p>
+            <div class="media-icon">
+                <img src="https://cdn.discordapp.com/emojis/1575593491315040367.webp?size=44">
+            </div>
+            <h3>TikTok</h3>
+            <ul>
+                <li>500 views</li>
+                <li>Server IP must be visible on screen</li>
+            </ul>
         </div>
 
         <div class="media-card">
-            <h3>🎮 TWITCH</h3>
-            <p>
-                3 average viewers<br>
-                Stream for at least 30 minutes
-            </p>
+            <div class="media-icon">
+                <img src="https://cdn.discordapp.com/emojis/1575593395877978215.webp?size=44">
+            </div>
+            <h3>Twitch</h3>
+            <ul>
+                <li>3 average viewers</li>
+                <li>Stream at least 30 minutes</li>
+            </ul>
         </div>
 
         <div class="media-card">
-            <h3>▶ YOUTUBE</h3>
-            <p>
-                1 long video with 100 views<br>
-                1 Short with 500 views
-            </p>
+            <div class="media-icon">
+                <img src="https://cdn.discordapp.com/emojis/1575593426462969997.webp?size=44">
+            </div>
+            <h3>YouTube</h3>
+            <ul>
+                <li>1 long video with 100 views</li>
+                <li>1 Short with 500 views</li>
+            </ul>
         </div>
 
     </div>
 </section>
 
 <footer>
-    © 2026 ShadowSMP. All rights reserved.
+    <div>© 2026 <span>SHADOWSMP</span>. All rights reserved.</div>
+    <div>BUILT FOR THE SHADOWS.</div>
 </footer>
 
 <script>
 function copyIP() {
-    navigator.clipboard.writeText("shadowsmp-net.mcsh.gg");
-    alert("Server IP copied!");
-}
-</script>
-
-</body>
-</html>
-```
+    navigator.clipboard.writeText("shadowsmp-net.mcsh.gg")
+    .then(() => {
+        document.query
