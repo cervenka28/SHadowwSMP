@@ -1,0 +1,251 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ShadowSMP | Minecraft Server</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #08080d;
+    color: white;
+}
+
+header {
+    height: 75px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 8%;
+    background: #101018;
+    border-bottom: 1px solid #252035;
+}
+
+.logo {
+    font-size: 25px;
+    font-weight: bold;
+    color: #a855f7;
+}
+
+nav a {
+    color: #ccc;
+    text-decoration: none;
+    margin-left: 25px;
+}
+
+nav a:hover {
+    color: #a855f7;
+}
+
+.hero {
+    min-height: 480px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    background: radial-gradient(circle, #291044 0%, #08080d 70%);
+    padding: 40px 20px;
+}
+
+.hero h1 {
+    font-size: 65px;
+    margin-bottom: 15px;
+}
+
+.hero h1 span {
+    color: #a855f7;
+}
+
+.hero p {
+    color: #aaa;
+    font-size: 18px;
+}
+
+.buttons {
+    margin-top: 30px;
+}
+
+.btn {
+    display: inline-block;
+    padding: 14px 28px;
+    margin: 8px;
+    background: #9333ea;
+    color: white;
+    text-decoration: none;
+    border-radius: 8px;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.btn:hover {
+    background: #7e22ce;
+    transform: translateY(-3px);
+}
+
+section {
+    padding: 65px 10%;
+    text-align: center;
+}
+
+h2 {
+    font-size: 32px;
+    margin-bottom: 30px;
+    color: #c084fc;
+}
+
+.card {
+    background: #12121c;
+    border: 1px solid #302044;
+    border-radius: 12px;
+    padding: 25px;
+    max-width: 650px;
+    margin: 20px auto;
+}
+
+.ip {
+    font-size: 21px;
+    color: #c084fc;
+    margin: 15px;
+    word-break: break-word;
+}
+
+.copy {
+    border: none;
+    cursor: pointer;
+}
+
+.note {
+    color: #fbbf24;
+    margin-top: 15px;
+    font-size: 14px;
+}
+
+.media {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 20px;
+}
+
+.media-card {
+    background: #12121c;
+    border: 1px solid #302044;
+    border-radius: 12px;
+    padding: 25px;
+}
+
+.media-card h3 {
+    margin-bottom: 15px;
+    color: #c084fc;
+}
+
+.media-card p {
+    color: #bbb;
+    line-height: 1.8;
+}
+
+footer {
+    background: #101018;
+    padding: 25px;
+    text-align: center;
+    color: #777;
+    border-top: 1px solid #252035;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">SHADOWSMP</div>
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#join">How to Join</a>
+        <a href="#media">Media</a>
+        <a href="https://discord.gg/2fqVC3mH4w">Discord</a>
+    </nav>
+</header>
+
+<div class="hero" id="home">
+    <h1>SHADOW<span>SMP</span></h1>
+    <p>Enter the darkness. Create your legacy.</p>
+
+    <div class="buttons">
+        <a href="#join" class="btn">PLAY NOW</a>
+        <a href="https://discord.gg/2fqVC3mH4w" class="btn">DISCORD</a>
+    </div>
+</div>
+
+<section id="join">
+    <h2>HOW TO JOIN</h2>
+
+    <div class="card">
+        <h3>Server IP</h3>
+        <div class="ip" id="serverIP">shadowsmp-net.mcsh.gg</div>
+        <button class="btn copy" onclick="copyIP()">COPY IP</button>
+
+        <p style="margin-top:20px;">Discord: <a href="https://discord.gg/2fqVC3mH4w" style="color:#c084fc;">Join our Discord</a></p>
+
+        <p class="note">
+            Wait until the server starts. This can take 30 seconds to 2 minutes.
+            <br><br>
+            This message applies only to Season 1.
+        </p>
+    </div>
+</section>
+
+<section id="media">
+    <h2>MEDIA REQUIREMENTS</h2>
+    <p style="color:#999;margin-bottom:30px;">Want to become a ShadowSMP Media creator?</p>
+
+    <div class="media">
+
+        <div class="media-card">
+            <h3>📱 TIKTOK</h3>
+            <p>
+                500 views<br>
+                IP must be visible on screen
+            </p>
+        </div>
+
+        <div class="media-card">
+            <h3>🎮 TWITCH</h3>
+            <p>
+                3 average viewers<br>
+                Stream for at least 30 minutes
+            </p>
+        </div>
+
+        <div class="media-card">
+            <h3>▶ YOUTUBE</h3>
+            <p>
+                1 long video with 100 views<br>
+                1 Short with 500 views
+            </p>
+        </div>
+
+    </div>
+</section>
+
+<footer>
+    © 2026 ShadowSMP. All rights reserved.
+</footer>
+
+<script>
+function copyIP() {
+    navigator.clipboard.writeText("shadowsmp-net.mcsh.gg");
+    alert("Server IP copied!");
+}
+</script>
+
+</body>
+</html>
+```
